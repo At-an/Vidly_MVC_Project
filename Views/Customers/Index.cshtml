@@ -1,0 +1,41 @@
+﻿@model IEnumerable<Vidly.Models.Customer>
+@{
+    ViewBag.Title = "Customers";
+}
+
+
+<h2>Customers</h2>
+<br/>
+
+@*This is razor syntax which I am about to write*@
+
+@if (!Model.Any())
+{
+    <p> There are no customers yet.</p>
+}
+else
+{
+    <table>
+        <thead>
+        <tr>
+            <th>Customers</th>
+            <th>Discount Rate</th>
+            <th>&nbsp; &nbsp; Membership Type</th>
+        </tr>
+        </thead>
+        <tbody>
+                @{ int index = 1;}
+                
+                    @foreach (var customer in Model)
+                    {
+                        <tr>
+                            <td>&nbsp;&nbsp; @Html.ActionLink(@customer.Name, "Details", "Customers", new { id = index }, new { @class = "nav-link" })</td>
+                            <td>&nbsp; &nbsp;&nbsp; @customer.MembershipType.DiscountRate%</td>
+                            <td>&nbsp; &nbsp;&nbsp; @customer.MembershipType.Name</td>
+                        </tr>
+                        index++;
+                    }
+
+        </tbody>
+    </table>
+}
